@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadro de Disponibilidade de Equipamentos</title>
+<meta name="description" content="Sistema com autenticação para registrar e visualizar em tempo real a disponibilidade de equipamentos industriais.">
+<style>
+  :root{
+    --azul:#14367f; --azul-esc:#0e2a66; --azul-clr:#1b4a9e; --verde:#1e7a41;
+    --bg:#f6f8fb; --texto:#16324c; --sutil:#5a6b7d;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; font-family:'Segoe UI', Arial, sans-serif; color:var(--texto); background:var(--bg); line-height:1.55;}
+  header{
+    background:linear-gradient(135deg, var(--azul-esc) 0%, var(--azul) 55%, var(--azul-clr) 100%);
+    color:#fff; padding:64px 20px 72px; text-align:center; border-bottom:6px solid var(--verde);
+  }
+  header .kicker{display:inline-block; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:4px 14px; font-size:12.5px; letter-spacing:.5px; margin-bottom:18px;}
+  header h1{margin:0 0 12px; font-size:clamp(26px,4vw,40px); letter-spacing:.3px;}
+  header p{max-width:640px; margin:0 auto; font-size:16px; opacity:.9;}
+  .cta{margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .btn{display:inline-block; padding:11px 22px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14.5px; transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn.primary{background:#fff; color:var(--azul);}
+  .btn.ghost{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6);}
+  main{max-width:920px; margin:-40px auto 0; padding:0 20px 80px;}
+  section{background:#fff; border:1px solid #dfe6ee; border-radius:14px; padding:32px 34px; margin-bottom:24px; box-shadow:0 8px 24px rgba(20,54,127,.06);}
+  h2{display:flex; align-items:center; gap:10px; color:var(--azul); font-size:19px; letter-spacing:.3px; margin:0 0 14px;}
+  h2::before{content:''; width:7px; height:20px; background:var(--verde); border-radius:4px;}
+  p{margin:0 0 12px; color:#334;}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px;}
+  @media (max-width:680px){.grid{grid-template-columns:1fr;}}
+  .card{border:1px solid #e3eaf2; border-radius:10px; padding:18px 20px; background:#f9fbfd;}
+  .card h3{margin:0 0 8px; font-size:15px; color:var(--azul);}
+  .card p{font-size:13.5px; color:var(--sutil); margin:0;}
+  .steps{counter-reset:step; list-style:none; padding:0; margin:18px 0 0;}
+  .steps li{counter-increment:step; position:relative; padding-left:42px; margin-bottom:16px; font-size:14.5px; color:#334;}
+  .steps li::before{content:counter(step); position:absolute; left:0; top:-2px; width:28px; height:28px; border-radius:50%;
+    background:var(--azul); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;}
+  .preview{width:100%; border-radius:10px; border:1px solid #e3eaf2; margin-top:16px; display:block;}
+  .stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .tag{background:#eef2f8; color:var(--azul); border:1px solid #d7e0ea; border-radius:999px; padding:5px 13px; font-size:12.5px; font-weight:600;}
+  .aviso{background:#fff8ec; border:1px solid #f0d9a8; border-radius:10px; padding:14px 18px; font-size:13.5px; color:#7a5a12; margin-top:16px;}
+  footer{text-align:center; padding:36px 20px 50px; color:var(--sutil); font-size:13.5px;}
+  footer a{color:var(--azul); text-decoration:none; font-weight:600;}
+  footer a:hover{text-decoration:underline;}
+  code{background:#eef2f8; padding:2px 6px; border-radius:5px; font-size:13px;}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="kicker">PROJETO WEB · APPS SCRIPT</span>
+  <h1>Quadro de Disponibilidade de Equipamentos</h1>
+  <p>Sistema com autenticação para registrar e visualizar em tempo real a disponibilidade de equipamentos industriais.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/vitorbraga88/quadro-disponibilidade-equipamentos">Ver código no GitHub</a>
+    <a class="btn ghost" href="#como-funciona">Como funciona</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>O problema</h2>
+    <p>Em plantas com muitos equipamentos redundantes, saber rapidamente "o que está disponível agora" é informação do dia a dia. Um quadro físico atualizado à mão não escala, não gera histórico e não é visível fora da sala de controle.</p>
+  </section>
+
+  <section id="como-funciona">
+    <h2>Como funciona</h2>
+    <ol class="steps"><li><strong>Login</strong> — autenticação de usuários validada contra uma planilha na nuvem, sem precisar de servidor de backend próprio.</li><li><strong>Cadastro</strong> — tela dedicada para cadastrar novos equipamentos monitorados.</li><li><strong>Registro de status</strong> — cada mudança de disponibilidade é lançada com um clique.</li><li><strong>Painel consolidado</strong> — visão em tempo real do status de todos os equipamentos, atualizada a partir da mesma fonte de dados.</li></ol>
+  </section>
+
+  <section>
+    <h2>Destaques técnicos</h2>
+    <div class="grid"><div class='card'><h3>Zero custo de backend</h3><p>Toda a persistência roda via Google Apps Script + Google Sheets — sem servidor para manter.</p></div><div class='card'><h3>Importação em lote</h3><p>Tela dedicada para atualizar vários status de uma vez via CSV.</p></div><div class='card'><h3>Autenticação própria</h3><p>Login e senha validados no backend, sem depender de OAuth de terceiros.</p></div><div class='card'><h3>Multi-página coesa</h3><p>Login, cadastro, entrada de dados e painel compartilham o mesmo endpoint e o mesmo padrão visual.</p></div></div>
+    <div class="stack"><span class='tag'>HTML</span><span class='tag'>CSS</span><span class='tag'>JavaScript</span><span class='tag'>Google Apps Script</span><span class='tag'>Google Sheets</span></div>
+  </section>
+
+  <section>
+    <h2>Prévia</h2>
+    <img class="preview" src="assets/preview.png" alt="Prévia do projeto Quadro de Disponibilidade de Equipamentos">
+  </section>
+
+  <section>
+    <h2>Código-fonte</h2>
+    <p>O código completo, comentado e sanitizado está na pasta <code>codigo/</code>
+       deste repositório. O <a href="README.md">README</a> traz a explicação técnica completa
+       e o passo a passo de adaptação.</p>
+  </section>
+</main>
+
+<footer>
+  Feito por <a href="https://github.com/vitorbraga88">Vitor Braga</a> —
+  engenheiro eletricista que também escreve código para resolver problemas
+  do dia a dia da operação industrial.
+</footer>
+
+</body>
+</html>
